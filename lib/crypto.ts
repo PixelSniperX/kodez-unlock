@@ -166,11 +166,11 @@ export async function signToken(
   ttlSeconds: number
 ): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
-  const fullPayload: SignedTokenPayload = {
+  const fullPayload = {
     ...claims,
     iat: now,
     exp: now + ttlSeconds,
-  };
+  } as SignedTokenPayload;
 
   const headerPart = bytesToBase64Url(encoder.encode(JSON.stringify({ alg: "HS256", typ: "JWT" })));
   const payloadPart = bytesToBase64Url(encoder.encode(JSON.stringify(fullPayload)));

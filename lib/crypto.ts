@@ -195,7 +195,7 @@ export async function verifyToken(token: string, secret: string): Promise<Signed
     const sigBytes = base64UrlToBytes(sigPart);
 
     const key = await importHmacKey(secret);
-    const valid = await crypto.subtle.verify("HMAC", key, sigBytes, encoder.encode(signingInput));
+    const valid = await crypto.subtle.verify("HMAC", key, sigBytes as BufferSource, encoder.encode(signingInput));
     if (!valid) {
       return null;
     }

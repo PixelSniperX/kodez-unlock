@@ -1,0 +1,24 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js & OpenNext / Wrangler build outputs
+/.next/
+/out/
+/.open-next/
+/.wrangler/
+/build
+/dist
+cloudflare-env.d.ts
+
+# Environment & local secrets
+.env
+.env*.local
+
+# Logs & OS files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+*.tsbuildinfo

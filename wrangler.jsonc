@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kodez-unlock",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-05-05",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "MONGODB_DB_NAME": "kodez_unlock",
+    "APP_URL": "https://unlock.yourdomain.com"
+  }
+  // Configure sensitive secrets via Wrangler CLI (never hardcode here):
+  // npx wrangler secret put MONGODB_URI
+  // npx wrangler secret put SESSION_SECRET
+  // npx wrangler secret put ADMIN_SETUP_SECRET
+}

@@ -79,7 +79,7 @@ export async function hashPassword(password: string): Promise<string> {
   const derivedBits = await crypto.subtle.deriveBits(
     {
       name: "PBKDF2",
-      salt,
+              salt: salt as BufferSource,
       iterations: PBKDF2_ITERATIONS,
       hash: "SHA-512",
     },
